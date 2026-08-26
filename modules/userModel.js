@@ -1,17 +1,6 @@
 const db = require('../config/db');
 
 // Optional: run once at startup to ensure table exists
-const createTable = async () => {
-  const query = `
-    CREATE TABLE IF NOT EXISTS users (
-      id SERIAL PRIMARY KEY,
-      name VARCHAR(100) NOT NULL,
-      email VARCHAR(150) UNIQUE NOT NULL,
-      created_at TIMESTAMP DEFAULT NOW()
-    );
-  `;
-  await db.query(query);
-};
 
 const getAllUsers = async () => {
   const result = await db.query('SELECT * FROM users ORDER BY id ASC');
@@ -45,7 +34,6 @@ const deleteUser = async (id) => {
 };
 
 module.exports = {
-  createTable,
   getAllUsers,
   getUserById,
   createUser,

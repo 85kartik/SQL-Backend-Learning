@@ -42,7 +42,7 @@ const getUser = async (req, res) => {
 
 const addUser = async (req, res) => {
   try {
-    const { name, email } = req.body;
+    const { name, email } = req.body || {};
     if (!name || !email) {
       return res.status(400).send({
         success: false,
@@ -72,7 +72,7 @@ const addUser = async (req, res) => {
 
 const editUser = async (req, res) => {
   try {
-    const { name, email } = req.body;
+    const { name, email } = req.body || {};
     const updated = await userModel.updateUser(req.params.id, name, email);
     if (!updated) {
       return res.status(404).send({
