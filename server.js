@@ -3,11 +3,10 @@ const rateLimit = require("express-rate-limit");
 require('dotenv').config();
 
 const db = require('./config/db');
-const userModel = require('./modules/userModel');
 const userRoutes = require('./routes/userRoutes');
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT 
 
 app.use(express.json());
 
@@ -17,7 +16,7 @@ const limiter = rateLimit({
   limit : 2
 })
 
-//app.use("/api",limiter)
+app.use("/api",limiter)
 // Routes
 app.use('/api/users', userRoutes);
 

@@ -6,17 +6,15 @@ const pool = new Pool({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
 });
+
 async function connectDB() {
   try {
     const client = await pool.connect();
-    console.log("Connected to PostgreSQL");
-    client.release();
-  } catch (err) {
-    console.error("PostgreSQL connection failed:", err);
+    console.log("Connected to sql server");
+    client.release() 
+  } catch (error) {
+    console.log("error in connecting Sql server",error);
   }
 }
 connectDB();
-pool.on("error", (err) => {
-  console.error("Unexpected PostgreSQL error:", err);
-});
-module.exports = pool;
+module.exports = pool
