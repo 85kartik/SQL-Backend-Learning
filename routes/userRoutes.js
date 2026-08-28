@@ -12,7 +12,7 @@ const {
 router.get("/", getUsers);
 router.get("/:id", getUser);
 router.post("/", addUser);
-router.put("/:id", editUser);	
+router.put("/:id", editUser);
 router.delete("/:id", removeUser);
 
 module.exports = router;

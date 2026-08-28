@@ -1,7 +1,5 @@
 const db = require('../config/db');
 
-// Optional: run once at startup to ensure table exists
-
 const getAllUsers = async () => {
   const result = await db.query('SELECT * FROM users ORDER BY id ASC');
   return result.rows;

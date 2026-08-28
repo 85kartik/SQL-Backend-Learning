@@ -1,39 +1,46 @@
-const express = require('express');
+const express = require("express");
 const rateLimit = require("express-rate-limit");
-require('dotenv').config();
+require("dotenv").config();
 
-const db = require('./config/db');
-const userRoutes = require('./routes/userRoutes');
+const connectDB = require("./config/db");
+require("./config/firebase");
+
+const authMiddleware = require("./middleware/authMiddleware");
+
+const userRoutes = require("./routes/userRoutes");
+const expenseRoutes = require("./routes/expenseRoutes");
 
 const app = express();
-const PORT = process.env.PORT 
+
+const PORT = process.env.PORT || 5000;
 
 app.use(express.json());
 
-// rate limit
 const limiter = rateLimit({
-  windowMs : 2 * 60 * 1000,
-  limit : 2
-})
+    windowMs: 2 * 60 * 1000,
+    limit: 200
+});
 
-app.use("/api",limiter)
-// Routes
-app.use('/api/users', userRoutes);
+app.use("/api", limiter);
 
-app.get('/', (req, res) => {
-  res.send('API is running');
+app.use("/api/users", authMiddleware, userRoutes);
+app.use("/api", authMiddleware, expenseRoutes);
+
+app.get("/", (req, res) => {
+    res.send("API is running");
 });
 
 const startServer = async () => {
-  try {
-    await db.query('SELECT NOW()'); // test connection
-    app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-    });
-  } catch (err) {
-    console.error('Failed to start server:', err);
-    process.exit(1);
-  }
+    try {
+        await connectDB();
+
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+    } catch (error) {
+        console.log("Server failed:", error);
+        process.exit(1);
+    }
 };
 
 startServer();

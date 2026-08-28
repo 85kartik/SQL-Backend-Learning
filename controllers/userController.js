@@ -19,7 +19,14 @@ const getUsers = async (req, res) => {
 
 const getUser = async (req, res) => {
   try {
-    const user = await userModel.getUserById(req.params.id);
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) {
+      return res.status(400).send({
+        success: false,
+        message: "Invalid user id",
+      });
+    }
+    const user = await userModel.getUserById(id);
     if (!user) {
       return res.status(404).send({
         success: false,
@@ -72,8 +79,21 @@ const addUser = async (req, res) => {
 
 const editUser = async (req, res) => {
   try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) {
+      return res.status(400).send({
+        success: false,
+        message: "Invalid user id",
+      });
+    }
     const { name, email } = req.body || {};
-    const updated = await userModel.updateUser(req.params.id, name, email);
+    if (!name || !email) {
+      return res.status(400).send({
+        success: false,
+        message: "name and email are required",
+      });
+    }
+    const updated = await userModel.updateUser(id, name, email);
     if (!updated) {
       return res.status(404).send({
         success: false,
@@ -96,7 +116,14 @@ const editUser = async (req, res) => {
 
 const removeUser = async (req, res) => {
   try {
-    const deleted = await userModel.deleteUser(req.params.id);
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) {
+      return res.status(400).send({
+        success: false,
+        message: "Invalid user id",
+      });
+    }
+    const deleted = await userModel.deleteUser(id);
     if (!deleted) {
       return res.status(404).send({
         success: false,
