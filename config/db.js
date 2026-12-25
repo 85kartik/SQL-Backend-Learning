@@ -1,13 +1,22 @@
-const mongoose = require("mongoose");
 
-const connectDB = async () => {
-    try {
-        await mongoose.connect(process.env.MONGO_URI);
-        console.log("MongoDB connected successfully");
-    } catch (error) {
-        console.log("MongoDB connection error:", error);
-        throw error;
-    }
-};
+const { Pool } = require("pg");
+require("dotenv").config();
 
-module.exports = connectDB;
+const pool = new Pool({
+    user: process.env.DB_USER,
+    host: process.env.DB_HOST,
+    database: process.env.DB_NAME,
+    password: process.env.DB_PASSWORD,
+    port: process.env.DB_PORT
+});
+
+pool.connect()
+    .then(client => {
+        console.log("PostgreSQL Connected Successfully");
+        client.release();
+    })
+    .catch(error => {
+        console.error("PostgreSQL Connection Error:", error.message);
+    });
+
+module.exports = pool;
